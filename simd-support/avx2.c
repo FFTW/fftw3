@@ -52,9 +52,9 @@ int X(have_simd_avx2_128)(void)
          cpuid_all(0,0,&eax,&ebx,&ecx,&edx);
          max_stdfn = eax;
          if (max_stdfn >= 0x1) {
-              /* have AVX and OSXSAVE? (implies XGETBV exists) */
+              /* have AVX, FMA and OSXSAVE? (implies XGETBV exists) */
               cpuid_all(0x1, 0, &eax, &ebx, &ecx, &edx);
-              if ((ecx & 0x18000000) == 0x18000000) {              
+              if ((ecx & 0x18001000) == 0x18001000) {              
                    /* have AVX2? */
                    cpuid_all(7,0,&eax,&ebx,&ecx,&edx);
                    if (ebx & (1 << 5)) {
