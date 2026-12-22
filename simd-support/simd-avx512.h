@@ -1,3 +1,6 @@
+#ifndef __SIMD_AVX512_H__
+#define __SIMD_AVX512_H__
+
 /*
  * Copyright (c) 2003, 2007-11 Matteo Frigo
  * Copyright (c) 2003, 2007-11 Massachusetts Institute of Technology
@@ -285,3 +288,5 @@ static inline V BYTWJ2(const R *t, V sr)
 #define VLEAVE _mm256_zeroupper
 
 #include "simd-common.h"
+
+#endif /* __SIMD_AVX512_H__ */
