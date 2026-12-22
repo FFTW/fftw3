@@ -20,5 +20,7 @@
 
 #include SIMD_HEADER
 
+#ifndef GENUS
 #define GENUS XSIMD(dft_n1bsimd_genus)
 extern const kdft_genus GENUS;
+#endif
