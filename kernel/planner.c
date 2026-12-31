@@ -881,6 +881,14 @@ static int imprt(planner *ego, scanner *sc)
 		    goto bad;
 	  }
 
+	  /* l and u are 20-bit fields and timelimit_impatience is a
+	     BITS_FOR_TIMELIMIT-bit field in flags_t (see ifftw.h).
+	     Reject out-of-range values from corrupt wisdom instead
+	     of aborting in the CK() checks below. */
+	  if (l >= (1U << 20) || u >= (1U << 20) ||
+	      timelimit_impatience >= (1U << BITS_FOR_TIMELIMIT))
+	       goto bad;
+
 	  /* inter oves locum praesta */
 	  flags.l = l;
 	  flags.u = u;
